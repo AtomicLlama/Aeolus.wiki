@@ -12,15 +12,15 @@ To create a new project with Aeolus you will need Node and npm installed http://
 
 Once done with that. You can install Aeolus from the terminal.
 
-'''
+```
 $ npm install aeolus -g
-'''
+```
 
 To create your project you can navigate to the folder where you want it (or create one) and run our wizard with
 
-'''
+```
 $ aeolus
-'''
+```
 
 Simply follow the steps and you will have a whole project already in front of you!
 
@@ -30,8 +30,8 @@ Perhaps you already know a bit about Node and don't need our wizard.
 
 Simply run:
 
-'''
+```
 $ npm install aeolus --save
-''' 
+```
 
 And our Framework will be already installed for you to use.
