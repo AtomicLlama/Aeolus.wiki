@@ -2,7 +2,7 @@ Hello! This is Aeolus. The instant REST API by Atomic Llama.
 
 We're always working to improve this new Framework of ours. And now we want to give you a brief showcase of what you can do with it!
 
-One of the key features of the framework is that it allows you to how a website and your REST API on the same server with the minimal amount of code.
+One of the key features of the framework is that it allows you to host a website and your REST API on the same server with the minimal amount of code.
 
 ## Installing Aeolus
 
