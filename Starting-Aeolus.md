@@ -32,7 +32,7 @@ This function would take a username and a password and callback a function with 
 You can enter this function by calling auth. For Example:
 
 ```javascript
-var Aeolus.auth(function(name,pass,callback) {
+Aeolus.auth(function(name,pass,callback) {
   var valid = name === "root" && pass === "alpine";
   callback(valid);
 });
@@ -47,7 +47,7 @@ Aeolus provides two important error handlers:
 The .onError handler that will be fired up when there Aeolus couldn't find what the user was looking for or an internal error occurred and .unauthorised that will be called when a user tried to access something without authorisation. For example:
 
 ```javascript
-var Aeolus.onError(function(request,response,message) {
+Aeolus.onError(function(request,response,message) {
   if (message.indexOf("TypeError") >= 0) {
     response.respondPlainText("Internal Error",501);
   } else {
@@ -59,7 +59,7 @@ var Aeolus.onError(function(request,response,message) {
 And the .unauthorised handler that gets called when the auth information entered by the user is incorrect!
 
 ```javascript
-var Aeolus.unauthorised(function(request,response) {
+Aeolus.unauthorised(function(request,response) {
   response.promptForPassword("Please enter a password");
 });
 ```
