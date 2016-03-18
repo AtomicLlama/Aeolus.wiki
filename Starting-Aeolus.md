@@ -27,13 +27,14 @@ Aeolus.methods("/html"); // Web page is now in the /html folder
 ### Authentification
 
 You can tell Aeolus how authentication works in your site by providing an authentication function.
-This function would take a username and a password and return if it's valid or not. So that all methods marked as needing Authentication will prompt the user for a password.
+This function would take a username and a password and callback a function with a boolean value (representing if the auth info is valid). So that all methods marked as needing Authentication will prompt the user for a password.
 
 You can enter this function by calling auth. For Example:
 
 ```javascript
-var Aeolus.auth(function(name,pass) {
-  return name === "root" && pass === "alpine";
+var Aeolus.auth(function(name,pass,callback) {
+  var valid = name === "root" && pass === "alpine";
+  callback(valid);
 });
 ```
 
@@ -47,10 +48,18 @@ The .onError handler that will be fired up when there Aeolus couldn't find what 
 
 ```javascript
 var Aeolus.onError(function(request,response,message) {
-  if (message == "TypeError: ") {
+  if (message.indexOf("TypeError") >= 0) {
     response.respondPlainText("Internal Error",501);
   } else {
     response.redirect("/404");
   }
+});
+```
+
+And the .unauthorised handler that gets called when the auth information entered by the user is incorrect!
+
+```javascript
+var Aeolus.unauthorised(function(request,response) {
+  response.promptForPassword("Please enter a password");
 });
 ```
